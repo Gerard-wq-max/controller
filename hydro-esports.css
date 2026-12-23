@@ -1,65 +1,65 @@
-/* HYDRO ESPORTS — Xbox One black controller edit skin
-   Use as the Edit CSS URL on beta.gamepadviewer.com/generate.
+/* HYDRO ESPORTS — Gamepad Viewer edit stylesheet
+   Select GPV Classic Skin, then use this file in Edit CSS URL.
 */
 
-/* Deepen the stock black shell and push its highlights toward Hydro blue. */
-.controller.edit {
-  filter: saturate(1.55) contrast(1.12) brightness(.82);
-  position: relative;
+/* Gamepad Viewer adds .edit to the gamepad element. */
+.edit {
+  position: relative !important;
+  filter: saturate(1.45) contrast(1.08) brightness(.88) !important;
 }
 
-/* Layered flowing-water highlights over the controller shell. */
-.controller.edit::before {
+/* Blue flowing-water highlights across the existing Xbox shell. */
+.edit::before {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: 20;
   pointer-events: none;
-  border-radius: 48%;
+  border-radius: 22%;
   background:
-    repeating-linear-gradient(157deg,
-      transparent 0 42px,
-      rgba(0, 115, 255, .16) 44px,
-      rgba(42, 174, 255, .42) 47px,
-      rgba(0, 54, 160, .10) 53px,
-      transparent 60px 104px),
-    radial-gradient(ellipse at 18% 72%, rgba(0, 132, 255, .30), transparent 34%),
-    radial-gradient(ellipse at 83% 30%, rgba(0, 92, 220, .25), transparent 38%);
+    repeating-linear-gradient(155deg,
+      transparent 0 34px,
+      rgba(0, 105, 255, .10) 38px,
+      rgba(35, 165, 255, .42) 43px,
+      rgba(0, 70, 190, .12) 49px,
+      transparent 55px 88px),
+    radial-gradient(ellipse at 18% 72%, rgba(0, 130, 255, .30), transparent 38%),
+    radial-gradient(ellipse at 82% 28%, rgba(0, 90, 230, .26), transparent 40%);
   mix-blend-mode: screen;
   opacity: .9;
 }
 
-/* Cool blue edge lighting on the active controls. */
-.controller.edit .button,
-.controller.edit .face,
-.controller.edit .bumper,
-.controller.edit .trigger,
-.controller.edit .back,
-.controller.edit .start,
-.controller.edit .stick {
-  filter: saturate(1.35) hue-rotate(7deg);
+/* Blue edge accents on buttons and sticks. */
+.edit .button,
+.edit .face,
+.edit .bumper,
+.edit .trigger,
+.edit .back,
+.edit .start,
+.edit .stick {
+  filter: saturate(1.5) hue-rotate(8deg) drop-shadow(0 0 2px rgba(0, 130, 255, .55));
 }
 
-.controller.edit .button.pressed,
-.controller.edit .face.pressed,
-.controller.edit .bumper.pressed,
-.controller.edit .trigger.pressed,
-.controller.edit .back.pressed,
-.controller.edit .start.pressed,
-.controller.edit .stick.pressed {
+.edit .button.pressed,
+.edit .face.pressed,
+.edit .bumper.pressed,
+.edit .trigger.pressed,
+.edit .back.pressed,
+.edit .start.pressed,
+.edit .stick.pressed {
   filter: brightness(1.35) saturate(1.8) drop-shadow(0 0 7px rgba(0, 145, 255, .95));
 }
 
-/* Hydro identity plate. The lettering sits on the centre of the shell. */
-.controller.edit::after {
+/* HYDRO ESPORTS label. */
+.edit::after {
   content: "HYDRO  •  ESPORTS";
   position: absolute;
   left: 50%;
   top: 54%;
   transform: translate(-50%, -50%) skew(-8deg);
-  z-index: 2;
+  z-index: 21;
   pointer-events: none;
-  color: rgba(215, 239, 255, .92);
+  color: rgba(220, 242, 255, .96);
   font: 900 18px/1 Arial, Helvetica, sans-serif;
   letter-spacing: 2px;
   white-space: nowrap;
