@@ -1,0 +1,67 @@
+/* HYDRO ESPORTS — Xbox One black controller edit skin
+   Use as the Edit CSS URL on beta.gamepadviewer.com/generate.
+*/
+
+/* Deepen the stock black shell and push its highlights toward Hydro blue. */
+.controller.edit {
+  filter: saturate(1.55) contrast(1.12) brightness(.82);
+  position: relative;
+}
+
+/* Layered flowing-water highlights over the controller shell. */
+.controller.edit::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: 48%;
+  background:
+    repeating-linear-gradient(157deg,
+      transparent 0 42px,
+      rgba(0, 115, 255, .16) 44px,
+      rgba(42, 174, 255, .42) 47px,
+      rgba(0, 54, 160, .10) 53px,
+      transparent 60px 104px),
+    radial-gradient(ellipse at 18% 72%, rgba(0, 132, 255, .30), transparent 34%),
+    radial-gradient(ellipse at 83% 30%, rgba(0, 92, 220, .25), transparent 38%);
+  mix-blend-mode: screen;
+  opacity: .9;
+}
+
+/* Cool blue edge lighting on the active controls. */
+.controller.edit .button,
+.controller.edit .face,
+.controller.edit .bumper,
+.controller.edit .trigger,
+.controller.edit .back,
+.controller.edit .start,
+.controller.edit .stick {
+  filter: saturate(1.35) hue-rotate(7deg);
+}
+
+.controller.edit .button.pressed,
+.controller.edit .face.pressed,
+.controller.edit .bumper.pressed,
+.controller.edit .trigger.pressed,
+.controller.edit .back.pressed,
+.controller.edit .start.pressed,
+.controller.edit .stick.pressed {
+  filter: brightness(1.35) saturate(1.8) drop-shadow(0 0 7px rgba(0, 145, 255, .95));
+}
+
+/* Hydro identity plate. The lettering sits on the centre of the shell. */
+.controller.edit::after {
+  content: "HYDRO  •  ESPORTS";
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  transform: translate(-50%, -50%) skew(-8deg);
+  z-index: 2;
+  pointer-events: none;
+  color: rgba(215, 239, 255, .92);
+  font: 900 18px/1 Arial, Helvetica, sans-serif;
+  letter-spacing: 2px;
+  white-space: nowrap;
+  text-shadow: 0 0 4px #fff, 0 0 11px #078cff, 0 2px 8px #00102d;
+}
